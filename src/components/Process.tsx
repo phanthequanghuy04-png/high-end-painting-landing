@@ -1,4 +1,4 @@
-import { PROCESS } from "../data";
+import { PROCESS, srcSet } from "../data";
 
 export default function Process() {
   return (
@@ -44,6 +44,8 @@ export default function Process() {
                 <div className={i % 2 === 1 ? "lg:order-1" : ""}>
                   <img
                     src={step.img}
+                    srcSet={srcSet(step.photo, [600, 900, 1200])}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     alt={step.alt}
                     loading="lazy"
                     width={1200}

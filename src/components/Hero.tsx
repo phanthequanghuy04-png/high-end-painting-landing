@@ -1,4 +1,4 @@
-import { IMG } from "../data";
+import { IMG, PHOTO, srcSet } from "../data";
 
 function KineticLine({ words }: { words: string[] }) {
   return (
@@ -25,6 +25,8 @@ export default function Hero() {
         <img
           className="hero-img h-full w-full object-cover"
           src={IMG.hero}
+          srcSet={srcSet(PHOTO.hero, [800, 1200, 1800])}
+          sizes="100vw"
           alt="Modern mountain home with dark timber cladding, lit from within at dusk"
           fetchPriority="high"
           width={1800}

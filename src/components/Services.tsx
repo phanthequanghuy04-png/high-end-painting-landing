@@ -1,4 +1,4 @@
-import { SERVICES } from "../data";
+import { SERVICES, srcSet } from "../data";
 
 export default function Services() {
   return (
@@ -25,6 +25,8 @@ export default function Services() {
               <div className="overflow-hidden">
                 <img
                   src={s.img}
+                  srcSet={srcSet(s.photo, [600, 900, 1200])}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   alt={s.alt}
                   loading="lazy"
                   width={1200}

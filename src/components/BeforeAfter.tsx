@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IMG } from "../data";
+import { IMG, PHOTO, srcSet } from "../data";
 
 /**
  * Before/after comparison. The "before" is the SAME photo, colour-graded
@@ -32,6 +32,8 @@ export default function BeforeAfter() {
           {/* After (full colour) — base layer */}
           <img
             src={IMG.exterior}
+            srcSet={srcSet(PHOTO.exterior, [800, 1200, 1600])}
+            sizes="100vw"
             alt="Finished exterior: modern home with white stucco and fresh cedar timber cladding"
             loading="lazy"
             width={1200}
@@ -46,6 +48,8 @@ export default function BeforeAfter() {
           >
             <img
               src={IMG.exterior}
+              srcSet={srcSet(PHOTO.exterior, [800, 1200, 1600])}
+              sizes="100vw"
               alt=""
               loading="lazy"
               width={1200}

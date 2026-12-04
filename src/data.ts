@@ -8,6 +8,20 @@
 const u = (id: string, w: number) =>
   `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
 
+/** Responsive srcset for one Unsplash photo id. */
+export const srcSet = (id: string, widths: number[]) =>
+  widths.map((w) => `${u(id, w)} ${w}w`).join(", ");
+
+export const PHOTO = {
+  hero: "photo-1600585154340-be6161a56a0c",
+  roller: "photo-1562259949-e8e7689d7828",
+  interior: "photo-1618221195710-dd6b41faaea6",
+  exterior: "photo-1600047509807-ba8f99d2cdde",
+  logHome: "photo-1571055107559-3e67626fa8be",
+  livingBright: "photo-1600210492486-724fe5c67fb0",
+  livingSage: "photo-1616486338812-3dadae4b4ace",
+};
+
 export const IMG = {
   hero: u("photo-1600585154340-be6161a56a0c", 1800),
   roller: u("photo-1562259949-e8e7689d7828", 1200),
@@ -25,6 +39,7 @@ export const SERVICES = [
   {
     id: "interior",
     title: "Interior",
+    photo: PHOTO.interior,
     img: IMG.interior,
     alt: "Warm beige living room with grey sofa, wood floor and tall windows",
     price: "From $3,800 per home",
@@ -39,6 +54,7 @@ export const SERVICES = [
   {
     id: "exterior",
     title: "Exterior",
+    photo: PHOTO.exterior,
     img: IMG.exterior,
     alt: "Modern home with white stucco and cedar timber cladding under a blue sky",
     price: "From $8,500 per home",
@@ -53,6 +69,7 @@ export const SERVICES = [
   {
     id: "log",
     title: "Log & Timber",
+    photo: PHOTO.logHome,
     img: IMG.logHome,
     alt: "Log cabin with timber balconies and a steep metal roof in autumn",
     price: "From $12,000 per home",
@@ -71,6 +88,7 @@ export const PROCESS = [
     n: "01",
     title: "Walk & measure",
     when: "Day 0 — 90 minutes at your home",
+    photo: PHOTO.livingBright,
     img: IMG.livingBright,
     alt: "Bright living room with leather sofa, white chairs and a wall of framed prints",
     body: "We measure every surface, take moisture readings on exterior wood (anything above 15% waits), and photograph every crack, knot and nail pop. You get a written quote in 24 hours — line items, not a single round number.",
@@ -79,6 +97,7 @@ export const PROCESS = [
     n: "02",
     title: "Prep — where the job is won",
     when: "Days 1–3 — about 60% of our hours",
+    photo: PHOTO.roller,
     img: IMG.roller,
     alt: "Paint roller laying a band of blue-grey paint on a white wall",
     body: "Wash, scrape, sand to a feathered edge, caulk, mask, prime bare wood the same day it is exposed. Paint sticks to prep, not to promises — so we spend most of the job on the part nobody photographs.",
@@ -87,6 +106,7 @@ export const PROCESS = [
     n: "03",
     title: "Prime & paint",
     when: "Days 4–7 — two coats, always",
+    photo: PHOTO.interior,
     img: IMG.interior,
     alt: "Warm beige living room with grey sofa, wood floor and tall windows",
     body: "One coat is a colour change; two coats is a finish. Four hours minimum between coats, cut-in by hand, rolled in a single direction so the sheen reads the same from every window. We walk the job with you at the end of each day.",
@@ -95,6 +115,7 @@ export const PROCESS = [
     n: "04",
     title: "The 5-year check",
     when: "Year 5 — free, on our calendar",
+    photo: PHOTO.exterior,
     img: IMG.exterior,
     alt: "Modern home with white stucco and cedar timber cladding under a blue sky",
     body: "We call you, we come back, we walk the house with a moisture meter and a camera. Touch-ups inside the warranty are free. A paint job should be judged at year five, not on the day the ladders come down.",
