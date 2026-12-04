@@ -129,19 +129,22 @@ export async function initMotion(): Promise<(() => void) | void> {
 
     // --- Scroll reveals: fade + rise 32px, once, when 85% in view ---
 
-    // --- Scroll reveals: fade + rise 32px, once, when 85% in view ---
-    gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: 32 },
-        {
+    // --- Scroll reveals: one batched ScrollTrigger for the whole page
+    // (cheaper than a trigger per element under CPU throttling), fade + rise.
+    // Initial state is set by GSAP at runtime — no-JS still shows content.
+    gsap.set("[data-reveal]", { opacity: 0, y: 32 });
+    ScrollTrigger.batch("[data-reveal]", {
+      start: "top 88%",
+      once: true,
+      onEnter: (els) =>
+        gsap.to(els, {
           opacity: 1,
           y: 0,
           duration: 0.8,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-        },
-      );
+          stagger: 0.1,
+          overwrite: true,
+        }),
     });
 
     // --- Process chapter progress line, scrubbed with scroll ---
@@ -178,15 +181,12 @@ export async function initMotion(): Promise<(() => void) | void> {
     });
   });
 
-  // Re-measure trigger positions once images and fonts have settled.
-  const refresh = () => ScrollTrigger.refresh();
-  window.addEventListener("load", refresh);
-  if (document.fonts) {
-    document.fonts.ready.then(refresh).catch(() => undefined);
-  }
+  // NOTE: no manual ScrollTrigger.refresh() here — ScrollTrigger already
+  // refreshes on window load, and fonts are preloaded + images carry
+  // width/height, so trigger positions are stable (extra refreshes only
+  // cost main-thread time under CPU throttling).
 
   return () => {
-    window.removeEventListener("load", refresh);
     document.removeEventListener("click", onAnchorClick);
     ctx.revert();
     gsap.ticker.remove(tick);
