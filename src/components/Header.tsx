@@ -2,7 +2,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="flex items-baseline gap-2" aria-label="Alpine Coat — back to top">
+        <a href="#top" className="flex items-baseline gap-2">
           <span className="font-display text-[26px] font-semibold tracking-tight text-ink">
             Alpine&nbsp;Coat
           </span>

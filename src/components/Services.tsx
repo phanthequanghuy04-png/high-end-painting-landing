@@ -54,7 +54,6 @@ export default function Services() {
                 <a
                   href="#quote"
                   className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-ink transition-colors hover:text-accent"
-                  aria-label={`Get a quote for ${s.title.toLowerCase()} painting`}
                 >
                   Get a {s.title.toLowerCase()} quote
                   <span aria-hidden="true">→</span>
