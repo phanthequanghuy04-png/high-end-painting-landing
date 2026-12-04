@@ -11,10 +11,10 @@ export default function BeforeAfter() {
 
   return (
     <section id="work" className="scroll-mt-20 border-t border-line bg-white/50">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-accent">Proof</p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Proof</p>
+          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
             Drag the line. That is the whole sales pitch.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
@@ -28,7 +28,7 @@ export default function BeforeAfter() {
           </p>
         </div>
 
-        <div data-reveal className="relative mt-12 overflow-hidden rounded-2xl shadow-md">
+        <div data-reveal className="relative mt-12 overflow-hidden rounded-[2px]">
           {/* After (full colour) — base layer */}
           <img
             src={IMG.exterior}
@@ -90,17 +90,17 @@ export default function BeforeAfter() {
         <dl data-reveal className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-3 sm:gap-10">
           <div>
             <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Stripped to bare wood</dt>
-            <dd className="mt-2 font-display text-3xl font-medium text-ink">100%</dd>
+            <dd className="mt-2 font-display text-[32px] font-medium leading-none text-ink">100%</dd>
             <dd className="mt-1 text-sm text-muted">media-blasted, no stain over failing stain</dd>
           </div>
           <div>
             <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Days on site</dt>
-            <dd className="mt-2 font-display text-3xl font-medium text-ink">14</dd>
+            <dd className="mt-2 font-display text-[32px] font-medium leading-none text-ink">14</dd>
             <dd className="mt-1 text-sm text-muted">crew of four, May 2025</dd>
           </div>
           <div>
             <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Re-stain due</dt>
-            <dd className="mt-2 font-display text-3xl font-medium text-ink">2031</dd>
+            <dd className="mt-2 font-display text-[32px] font-medium leading-none text-ink">2031</dd>
             <dd className="mt-1 text-sm text-muted">we book the next cycle, you do not have to remember</dd>
           </div>
         </dl>

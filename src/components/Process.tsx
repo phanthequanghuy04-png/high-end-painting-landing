@@ -3,10 +3,10 @@ import { PROCESS } from "../data";
 export default function Process() {
   return (
     <section id="process" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-accent">The process</p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">The process</p>
+          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
             A house, told in four chapters.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
@@ -36,7 +36,7 @@ export default function Process() {
                 </span>
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">{step.when}</p>
-                  <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+                  <h3 className="mt-3 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.01em] text-ink lg:text-[32px]">
                     {step.title}
                   </h3>
                   <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-ink-soft">{step.body}</p>
@@ -48,7 +48,7 @@ export default function Process() {
                     loading="lazy"
                     width={1200}
                     height={800}
-                    className="aspect-[4/3] w-full rounded-2xl object-cover shadow-sm"
+                    className="aspect-[4/3] w-full rounded-[2px] object-cover "
                   />
                 </div>
               </li>

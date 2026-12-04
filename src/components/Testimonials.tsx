@@ -7,10 +7,10 @@ import { TESTIMONIALS } from "../data";
 export default function Testimonials() {
   return (
     <section id="testimonials" className="scroll-mt-20 border-t border-line bg-white/50">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-accent">Word of mouth</p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Word of mouth</p>
+          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
             Most of our work comes from the last street we painted.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -20,14 +20,14 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-3 lg:gap-10">
+        <div className="mt-14 grid gap-8 lg:grid-cols-3 lg:gap-8">
           {TESTIMONIALS.map((t) => (
             <figure
               key={t.job}
               data-reveal
-              className="flex flex-col rounded-2xl border border-line bg-paper p-8 shadow-sm"
+              className="flex flex-col rounded-[2px] border border-line bg-paper p-8 "
             >
-              <blockquote className="flex-1 font-display text-[22px] font-normal leading-snug text-ink">
+              <blockquote className="flex-1 text-[20px] leading-[1.5] text-ink">
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-7 border-t border-line pt-5">

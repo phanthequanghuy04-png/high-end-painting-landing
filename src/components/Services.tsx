@@ -3,10 +3,10 @@ import { SERVICES } from "../data";
 export default function Services() {
   return (
     <section id="services" className="scroll-mt-20 border-t border-line bg-white/50">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-accent">Services</p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Services</p>
+          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
             Three kinds of work. Nothing else.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
@@ -15,12 +15,12 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3 lg:gap-10">
+        <div className="mt-14 grid gap-8 md:grid-cols-3 lg:gap-8">
           {SERVICES.map((s) => (
             <article
               key={s.id}
               data-reveal
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-sm transition-shadow hover:shadow-lg"
+              className="group flex flex-col overflow-hidden rounded-[2px] border border-line bg-paper "
             >
               <div className="overflow-hidden">
                 <img
@@ -30,13 +30,13 @@ export default function Services() {
                   width={1200}
                   height={800}
                   data-parallax
-                  className="aspect-[4/3] w-full scale-[1.12] object-cover transition-transform duration-700 group-hover:scale-[1.18]"
+                  className="aspect-[4/3] w-full scale-[1.12] object-cover "
                 />
               </div>
-              <div className="flex flex-1 flex-col p-7">
+              <div className="flex flex-1 flex-col p-8">
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-3xl font-medium text-ink">{s.title}</h3>
-                  <p className="shrink-0 text-sm font-semibold text-accent">{s.price}</p>
+                  <h3 className="font-display text-[28px] font-medium leading-[1.1] tracking-[-0.01em] text-ink lg:text-[32px]">{s.title}</h3>
+                  <p className="shrink-0 text-sm font-semibold text-ink">{s.price}</p>
                 </div>
                 <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-ink-soft">
                   {s.points.map((p) => (

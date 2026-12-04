@@ -100,6 +100,35 @@ export async function initMotion(): Promise<(() => void) | void> {
       );
     }
 
+    // --- Hero title drifts up and fades slightly as the image parallaxes ---
+    const heroTitle = document.querySelector<HTMLElement>(".hero h1");
+    if (heroTitle) {
+      gsap.to(heroTitle, {
+        yPercent: -30,
+        opacity: 0.3,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
+      });
+    }
+
+    // --- Stats counter: numbers count up once when scrolled into view ---
+    // Final values live in the HTML, so no-JS / reduced-motion still shows them.
+    gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
+      const target = Number(el.dataset.count || "0");
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 2,
+        ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        onUpdate: () => {
+          el.textContent = String(Math.round(obj.val));
+        },
+      });
+    });
+
+    // --- Scroll reveals: fade + rise 32px, once, when 85% in view ---
+
     // --- Scroll reveals: fade + rise 32px, once, when 85% in view ---
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
       gsap.fromTo(

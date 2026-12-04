@@ -3,11 +3,11 @@ import { AREAS } from "../data";
 export default function Areas() {
   return (
     <section id="areas" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div data-reveal>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-accent">Areas served</p>
-            <h2 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Areas served</p>
+            <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
               Eight towns. One crew, one standard.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">

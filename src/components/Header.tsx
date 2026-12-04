@@ -19,7 +19,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <a
             href="#quote"
-            className="rounded-full bg-accent px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition-all hover:bg-accent-deep hover:shadow-md"
+            className="rounded-[2px] bg-accent px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
           >
             Get a quote
           </a>
