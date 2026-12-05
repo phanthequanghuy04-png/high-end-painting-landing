@@ -25,13 +25,13 @@ export default function QuoteForm() {
 
   return (
     <section id="quote" className="scroll-mt-20 border-t border-line bg-ink text-paper">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-40">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-16 lg:py-40">
         <div data-reveal>
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/70">
             Get a quote
           </p>
-          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-white lg:text-[56px]">
-            A written quote in 24 hours. Four fields, under a minute.
+          <h2 className="mt-4 font-display text-section font-medium leading-[1.0] tracking-[-0.015em] text-white">
+            A written quote in <em className="italic text-accent-light">24 hours.</em> Four fields, under a minute.
           </h2>
           <p className="mt-5 max-w-lg text-[20px] leading-[1.5] text-white/80">
             Tell us what needs painting and where. We reply with line items —

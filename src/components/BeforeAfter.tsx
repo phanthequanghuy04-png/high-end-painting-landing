@@ -1,60 +1,59 @@
 import { useState } from "react";
-import { IMG, PHOTO, srcSet } from "../data";
+import { HERO_AFTER, HERO_BEFORE } from "../data";
+import ResponsiveImage from "./ResponsiveImage";
 
 /**
- * Before/after comparison. The "before" is the SAME photo, colour-graded
- * down with CSS — an honest illustrative comparison for a demo, labelled
- * as such. It never pretends two different houses are one job.
+ * §6 Proof — before/after slider, kept from v1 (range input, keyboard
+ * accessible), but the images are now TWO REAL PHOTOGRAPHS instead of one
+ * photo colour-graded down (plan §5.3 §6).
+ *
+ * Deviation note: Phase 0 produced only one before/after pair (the hero
+ * pair), so this section reuses it rather than inventing a second pair.
+ * The copy labels it illustrative — two cabins in the same valley style —
+ * and the job stats below are footnoted as demo figures.
  */
 export default function BeforeAfter() {
   const [pos, setPos] = useState(50);
 
   return (
-    <section id="work" className="scroll-mt-20 border-t border-line bg-white/50">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
+    <section id="work" className="scroll-mt-20 border-t border-hairline bg-white/50">
+      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-16 lg:py-40">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Proof</p>
-          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
-            Drag the line. That is the whole sales pitch.
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">Proof</p>
+          <h2 className="mt-4 font-display text-section font-medium leading-[1.0] tracking-[-0.015em] text-ink">
+            Drag the line. That is the <em className="italic text-accent">whole sales pitch.</em>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-            A 1998 cedar home in Snowmass Village — stripped to bare wood,
-            re-primed, two coats of solid stain, 2025. Drag to compare the
-            weathered finish with the finished one.
+            Weathered timber against freshly stained timber — the difference
+            is not the colour in the can, it is the prep underneath it.
+            Drag to compare.
           </p>
           <p className="mt-3 text-sm text-muted">
-            Illustrative comparison for this demo: the same photograph, with
-            the “before” side colour-graded to show the weathered finish.
+            Illustrative comparison for this demo: two real cabins in the same
+            valley style, one weathered, one freshly stained — not the same house.
           </p>
         </div>
 
-        <div data-reveal className="relative mt-12 overflow-hidden rounded-[2px]">
-          {/* After (full colour) — base layer */}
-          <img
-            src={IMG.exterior}
-            srcSet={srcSet(PHOTO.exterior, [800, 1200, 1600])}
+        <div data-reveal className="relative mt-12 overflow-hidden">
+          {/* After (freshly stained) — base layer. No parallax here: the two
+              layers of a comparison must move together, or they misalign. */}
+          <ResponsiveImage
+            set={HERO_AFTER}
+            alt="Log cabin with warm, freshly stained timber in an alpine valley"
             sizes="100vw"
-            alt="Finished exterior: modern home with white stucco and fresh cedar timber cladding"
-            loading="lazy"
-            width={1200}
-            height={800}
             className="aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
           />
-          {/* Before (graded) — clipped overlay */}
+          {/* Before (weathered) — clipped overlay */}
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           >
-            <img
-              src={IMG.exterior}
-              srcSet={srcSet(PHOTO.exterior, [800, 1200, 1600])}
-              sizes="100vw"
+            <ResponsiveImage
+              set={HERO_BEFORE}
               alt=""
-              loading="lazy"
-              width={1200}
-              height={800}
-              className="ba-before aspect-[16/10] h-full w-full object-cover sm:aspect-[21/10]"
+              sizes="100vw"
+              className="aspect-[16/10] h-full w-full object-cover sm:aspect-[21/10]"
             />
           </div>
           {/* Divider line */}
@@ -64,10 +63,10 @@ export default function BeforeAfter() {
             style={{ left: `calc(${pos}% - 1px)` }}
           />
           <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
-            Before — weathered, 2024
+            Before — weathered
           </span>
           <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
-            After — finished, 2025
+            After — freshly stained
           </span>
           <label className="sr-only" htmlFor="ba-slider">
             Compare before and after — drag to reveal the finished paintwork
@@ -91,23 +90,26 @@ export default function BeforeAfter() {
           </div>
         </div>
 
-        <dl data-reveal className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-3 sm:gap-10">
+        <dl data-reveal className="mt-10 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-3 sm:gap-10">
           <div>
-            <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Stripped to bare wood</dt>
+            <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">Stripped to bare wood</dt>
             <dd className="mt-2 font-display text-[32px] font-medium leading-none text-ink">100%</dd>
             <dd className="mt-1 text-sm text-muted">media-blasted, no stain over failing stain</dd>
           </div>
           <div>
-            <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Days on site</dt>
+            <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">Days on site</dt>
             <dd className="mt-2 font-display text-[32px] font-medium leading-none text-ink">14</dd>
             <dd className="mt-1 text-sm text-muted">crew of four, May 2025</dd>
           </div>
           <div>
-            <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Re-stain due</dt>
+            <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">Re-stain due</dt>
             <dd className="mt-2 font-display text-[32px] font-medium leading-none text-ink">2031</dd>
             <dd className="mt-1 text-sm text-muted">we book the next cycle, you do not have to remember</dd>
           </div>
         </dl>
+        <p data-reveal className="mt-6 text-[13px] text-muted">
+          Demo figures for a fictional company.
+        </p>
       </div>
     </section>
   );

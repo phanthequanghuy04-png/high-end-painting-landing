@@ -1,13 +1,14 @@
-import { SERVICES, srcSet } from "../data";
+import { SERVICES } from "../data";
+import ResponsiveImage from "./ResponsiveImage";
 
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-20 border-t border-line bg-white/50">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-40">
+    <section id="services" className="scroll-mt-20 border-t border-hairline bg-white/50">
+      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-16 lg:py-40">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Services</p>
-          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.0] tracking-[-0.015em] text-ink lg:text-[56px]">
-            Three kinds of work. Nothing else.
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">Three kinds of work</p>
+          <h2 className="mt-4 font-display text-section font-medium leading-[1.0] tracking-[-0.015em] text-ink">
+            Three kinds of work. <em className="italic text-accent">Nothing else.</em>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             We do not do drywall, roofing or remodels. Three surfaces, done
@@ -20,19 +21,15 @@ export default function Services() {
             <article
               key={s.id}
               data-reveal
-              className="group flex flex-col overflow-hidden rounded-[2px] border border-line bg-paper "
+              className="cut-corner group flex flex-col overflow-hidden border border-hairline bg-paper transition-colors hover:border-accent"
             >
               <div className="overflow-hidden">
-                <img
-                  src={s.img}
-                  srcSet={srcSet(s.photo, [600, 900, 1200])}
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                <ResponsiveImage
+                  set={s.img}
                   alt={s.alt}
-                  loading="lazy"
-                  width={1200}
-                  height={800}
-                  data-parallax
-                  className="aspect-[4/3] w-full scale-[1.12] object-cover "
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  parallax
+                  className="aspect-[4/3] w-full scale-[1.12] object-cover transition-transform duration-700 group-hover:scale-[1.15]"
                 />
               </div>
               <div className="flex flex-1 flex-col p-8">
@@ -48,15 +45,15 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 border-t border-line pt-5 text-[15px] leading-relaxed text-muted">
+                <p className="mt-5 border-t border-hairline pt-5 text-[15px] leading-relaxed text-muted">
                   {s.detail}
                 </p>
                 <a
                   href="#quote"
-                  className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-ink transition-colors hover:text-accent"
+                  className="group/link mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-ink transition-colors hover:text-accent"
                 >
                   Get a {s.title.toLowerCase()} quote
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true" className="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
                 </a>
               </div>
             </article>

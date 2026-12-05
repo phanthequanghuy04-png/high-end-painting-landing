@@ -4,15 +4,31 @@
   --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
+  /* Plan §5.2 tokens. One accent, used like a scalpel: CTA, keywords, labels. */
   --color-paper: #f6f2ea;
   --color-paper-deep: #efe9dc;
   --color-ink: #1c1a16;
   --color-ink-soft: #44403a;
-  --color-muted: #6b645c;
+  --color-muted: #6b655a;
+  --color-muted-dark: #a8a294;
   --color-line: #ddd5c7;
+  --color-hairline: #ddd6c8;
+  --color-hairline-dark: #3a4034;
   --color-accent: #a84e1b;
   --color-accent-deep: #8f3f14;
   --color-accent-soft: #f7e6da;
+  /* Lighter terracotta for TEXT on dark grounds: #A84E1B is only 2.70:1
+     on #23281F (fails AA); #D97B4A is 4.93:1 on #23281F, 5.69:1 on
+     #1C1A16. Same hue family — dark accent stays for fills/buttons. */
+  --color-accent-light: #d97b4a;
+  --color-ground-dark: #23281f;
+  --color-contour-light: #e3dccb;
+  --color-contour-dark: #333a2c;
+
+  /* Type scale, anchored to the 1728px design width (plan §5.2). */
+  --text-display: clamp(3.5rem, 7vw, 7.5rem);
+  --text-section: clamp(2.5rem, 4.5vw, 4.5rem);
+  --text-stat: clamp(4.5rem, 8vw, 8rem);
 }
 
 /* Scrolling is owned by Lenis when motion is on, native otherwise.
@@ -32,11 +48,29 @@ body {
   color: #fff;
 }
 
-/* Visible, consistent keyboard focus */
+/* Visible, consistent keyboard focus: 2px terracotta ring + 2px offset
+   (plan §2.9). Cut-corner cards are never interactive elements, so the
+   ring is never clipped by a clip-path. */
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Cut corner, 12px (plan §5.2): one diagonal cut, top-right.
+   Cards and panels only — NOT buttons/links, so focus rings stay whole. */
+.cut-corner {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+/* Header shrink on scroll (plan §0): 72px → 56px once scrolled past 40px.
+   Only the fixed header moves — no page reflow. The reduced-motion block
+   below collapses the transition to 0.01ms. */
+.header-inner {
+  height: 72px;
+  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#site-header.is-scrolled .header-inner {
+  height: 56px;
 }
 
 /* Kinetic type: each word sits in a masked line; GSAP animates the inner span.
@@ -53,13 +87,28 @@ body {
   will-change: transform;
 }
 
-/* Before/after comparison: "before" is the same photo, colour-graded down.
-   Honest for a demo — labelled as illustrative in the component. */
-.ba-before {
-  filter: grayscale(0.72) sepia(0.22) brightness(0.82) contrast(0.88);
+/* Block-sweep reveal (plan §5.4): the accent block starts scaled to zero
+   via an inline transform (NOT a Tailwind scale class — GSAP owns the
+   transform property, and a Tailwind `scale` property would multiply it
+   to zero forever). Text is visible by default; GSAP sets the "from"
+   states at runtime, so no-JS / reduced-motion still shows the words. */
+.sweep-cover {
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
-/* Range slider used as the before/after handle */
+/* Marquee (plan §5.4): static single line until Phase 3 ties its speed to
+   Lenis velocity. Overflow hidden; the track is duplicated in markup. */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+/* Range slider used as the before/after handle (§6 Proof) */
 .ba-range {
   -webkit-appearance: none;
   appearance: none;
@@ -88,14 +137,14 @@ body {
   background: transparent;
 }
 
-/* Subtle paper grain so the large whitespace is not sterile (2026 texture trend) */
-.grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+/* Scroll cue: slow opacity pulse only (plan §5.3 §1). Killed entirely
+   under reduced motion by the block below. */
+@keyframes scroll-cue {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.scroll-cue {
+  animation: scroll-cue 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

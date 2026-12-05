@@ -1,36 +1,70 @@
 /**
- * Content for the Alpine Coat demo.
+ * Content for the Alpine Coat demo (rebuild v2).
  * The company is fictional. Place names are real Colorado towns (geography),
  * figures are demo figures for this portfolio piece, and the testimonials
  * are explicitly labelled sample copy in the component that renders them.
+ *
+ * All photos are self-hosted in public/images/ (Phase 0 output — read only).
+ * See public/images/IMAGES.md for the manifest, photographers and budgets.
+ * Hero pair is ILLUSTRATIVE — two different alpine cabins, same valley
+ * style — and the UI copy says so wherever the pair is used.
  */
 
-const u = (id: string, w: number) =>
-  `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
+const B = `${import.meta.env.BASE_URL}images/`;
 
-/** Responsive srcset for one Unsplash photo id. */
-export const srcSet = (id: string, widths: number[]) =>
-  widths.map((w) => `${u(id, w)} ${w}w`).join(", ");
+type Ext = "avif" | "webp";
 
-export const PHOTO = {
-  hero: "photo-1600585154340-be6161a56a0c",
-  roller: "photo-1562259949-e8e7689d7828",
-  interior: "photo-1618221195710-dd6b41faaea6",
-  exterior: "photo-1600047509807-ba8f99d2cdde",
-  logHome: "photo-1571055107559-3e67626fa8be",
-  livingBright: "photo-1600210492486-724fe5c67fb0",
-  livingSage: "photo-1616486338812-3dadae4b4ace",
-};
+/** One responsive image set: <picture> sources + fallback <img> src. */
+export interface ImgSet {
+  /** Intrinsic size of the largest variant (for width/height attributes). */
+  width: number;
+  height: number;
+  sources: { type: `image/${Ext}`; srcset: string }[];
+  /** Fallback img src: largest webp variant if one exists, else largest avif. */
+  img: string;
+}
 
-export const IMG = {
-  hero: u("photo-1600585154340-be6161a56a0c", 1800),
-  roller: u("photo-1562259949-e8e7689d7828", 1200),
-  interior: u("photo-1618221195710-dd6b41faaea6", 1200),
-  exterior: u("photo-1600047509807-ba8f99d2cdde", 1200),
-  logHome: u("photo-1571055107559-3e67626fa8be", 1200),
-  livingBright: u("photo-1600210492486-724fe5c67fb0", 1200),
-  livingSage: u("photo-1616486338812-3dadae4b4ace", 1200),
-};
+/**
+ * Build an ImgSet from [width, height, ext] variants.
+ * Variants are grouped by format so <picture> can offer AVIF first.
+ * Note: 9 of the 1200w files are AVIF (WebP could not meet ≤80 KB);
+ * the 800w of the same photos are WebP — hence per-format srcsets.
+ */
+function build(
+  stem: string,
+  variants: [number, number, Ext][],
+): ImgSet {
+  const byType = new Map<Ext, string[]>();
+  for (const [w, , ext] of variants) {
+    const list = byType.get(ext) ?? [];
+    list.push(`${B}${stem}-${w}.${ext} ${w}w`);
+    byType.set(ext, list);
+  }
+  const sources = [...byType.entries()].map(([ext, list]) => ({
+    type: `image/${ext}` as const,
+    srcset: list.join(", "),
+  }));
+  const sorted = [...variants].sort((a, b) => b[0] - a[0]);
+  const fallback = sorted.find((v) => v[2] === "webp") ?? sorted[0];
+  return {
+    width: sorted[0][0],
+    height: sorted[0][1],
+    sources,
+    img: `${B}${stem}-${fallback[0]}.${fallback[2]}`,
+  };
+}
+
+/** Hero pair: 3:2, AVIF only, 800/1200/1800w. */
+export const HERO_BEFORE = build("hero-before", [
+  [800, 534, "avif"],
+  [1200, 800, "avif"],
+  [1800, 1200, "avif"],
+]);
+export const HERO_AFTER = build("hero-after", [
+  [800, 534, "avif"],
+  [1200, 800, "avif"],
+  [1800, 1200, "avif"],
+]);
 
 export const PHONE_DISPLAY = "(970) 555-0148";
 export const PHONE_HREF = "tel:+19705550148";
@@ -39,9 +73,11 @@ export const SERVICES = [
   {
     id: "interior",
     title: "Interior",
-    photo: PHOTO.interior,
-    img: IMG.interior,
-    alt: "Warm beige living room with grey sofa, wood floor and tall windows",
+    img: build("service-interior", [
+      [800, 422, "webp"],
+      [1200, 634, "webp"],
+    ]),
+    alt: "Warm living room with a grey sofa, wood floor and tall windows",
     price: "From $3,800 per home",
     points: [
       "Benjamin Moore Aura, two coats, low-VOC",
@@ -54,8 +90,10 @@ export const SERVICES = [
   {
     id: "exterior",
     title: "Exterior",
-    photo: PHOTO.exterior,
-    img: IMG.exterior,
+    img: build("service-exterior", [
+      [800, 672, "webp"],
+      [1200, 1006, "avif"],
+    ]),
     alt: "Modern home with white stucco and cedar timber cladding under a blue sky",
     price: "From $8,500 per home",
     points: [
@@ -69,8 +107,10 @@ export const SERVICES = [
   {
     id: "log",
     title: "Log & Timber",
-    photo: PHOTO.logHome,
-    img: IMG.logHome,
+    img: build("service-log", [
+      [800, 450, "avif"],
+      [1200, 676, "avif"],
+    ]),
     alt: "Log cabin with timber balconies and a steep metal roof in autumn",
     price: "From $12,000 per home",
     points: [
@@ -88,49 +128,117 @@ export const PROCESS = [
     n: "01",
     title: "Walk & measure",
     when: "Day 0 — 90 minutes at your home",
-    photo: PHOTO.livingBright,
-    img: IMG.livingBright,
-    alt: "Bright living room with leather sofa, white chairs and a wall of framed prints",
+    img: build("process-walk", [
+      [800, 600, "webp"],
+      [1200, 900, "webp"],
+    ]),
+    alt: "Bright living room with a leather sofa and a wall of framed prints",
     body: "We measure every surface, take moisture readings on exterior wood (anything above 15% waits), and photograph every crack, knot and nail pop. You get a written quote in 24 hours — line items, not a single round number.",
   },
   {
     n: "02",
     title: "Prep — where the job is won",
     when: "Days 1–3 — about 60% of our hours",
-    photo: PHOTO.roller,
-    img: IMG.roller,
-    alt: "Paint roller laying a band of blue-grey paint on a white wall",
+    img: build("process-prep", [
+      [800, 558, "webp"],
+      [1200, 838, "webp"],
+    ]),
+    alt: "Paint roller laying a band of paint on a white wall",
     body: "Wash, scrape, sand to a feathered edge, caulk, mask, prime bare wood the same day it is exposed. Paint sticks to prep, not to promises — so we spend most of the job on the part nobody photographs.",
   },
   {
     n: "03",
     title: "Prime & paint",
     when: "Days 4–7 — two coats, always",
-    photo: PHOTO.interior,
-    img: IMG.interior,
-    alt: "Warm beige living room with grey sofa, wood floor and tall windows",
+    // Reuses the Interior service photo (same file, not a duplicate).
+    img: SERVICES[0].img,
+    alt: "Warm living room with a grey sofa, wood floor and tall windows",
     body: "One coat is a colour change; two coats is a finish. Four hours minimum between coats, cut-in by hand, rolled in a single direction so the sheen reads the same from every window. We walk the job with you at the end of each day.",
   },
   {
     n: "04",
     title: "The 5-year check",
     when: "Year 5 — free, on our calendar",
-    photo: PHOTO.exterior,
-    img: IMG.exterior,
+    // Reuses the Exterior service photo (same file, not a duplicate).
+    img: SERVICES[1].img,
     alt: "Modern home with white stucco and cedar timber cladding under a blue sky",
     body: "We call you, we come back, we walk the house with a moisture meter and a camera. Touch-ups inside the warranty are free. A paint job should be judged at year five, not on the day the ladders come down.",
   },
 ];
 
 export const AREAS = [
-  { town: "Aspen", note: "Home base — 400 E Hopkins Ave" },
-  { town: "Snowmass Village", note: "12 miles · 20 min" },
-  { town: "Vail", note: "72 miles · 1 hr 25 min" },
-  { town: "Beaver Creek", note: "78 miles · 1 hr 30 min" },
-  { town: "Telluride", note: "210 miles · 4 hr 10 min" },
-  { town: "Crested Butte", note: "118 miles · 2 hr 40 min" },
-  { town: "Breckenridge", note: "104 miles · 2 hr 5 min" },
-  { town: "Steamboat Springs", note: "168 miles · 3 hr 20 min" },
+  {
+    town: "Aspen",
+    note: "Home base — 400 E Hopkins Ave",
+    img: build("town-aspen", [
+      [800, 534, "webp"],
+      [1200, 800, "avif"],
+    ]),
+    alt: "A home in Aspen, Colorado",
+  },
+  {
+    town: "Snowmass Village",
+    note: "12 miles · 20 min",
+    img: build("town-snowmass", [
+      [800, 534, "webp"],
+      [1200, 800, "avif"],
+    ]),
+    alt: "A home in Snowmass Village, Colorado",
+  },
+  {
+    town: "Vail",
+    note: "72 miles · 1 hr 25 min",
+    img: build("town-vail", [
+      [800, 534, "webp"],
+      [1200, 800, "avif"],
+    ]),
+    alt: "A home in Vail, Colorado",
+  },
+  {
+    town: "Beaver Creek",
+    note: "78 miles · 1 hr 30 min",
+    img: build("town-beaver-creek", [
+      [800, 526, "webp"],
+      [1200, 790, "avif"],
+    ]),
+    alt: "A home in Beaver Creek, Colorado",
+  },
+  {
+    town: "Telluride",
+    note: "210 miles · 4 hr 10 min",
+    img: build("town-telluride", [
+      [800, 534, "webp"],
+      [1200, 802, "avif"],
+    ]),
+    alt: "A home in Telluride, Colorado",
+  },
+  {
+    town: "Crested Butte",
+    note: "118 miles · 2 hr 40 min",
+    img: build("town-crested-butte", [
+      [800, 530, "webp"],
+      [1200, 796, "webp"],
+    ]),
+    alt: "A home in Crested Butte, Colorado",
+  },
+  {
+    town: "Breckenridge",
+    note: "104 miles · 2 hr 5 min",
+    img: build("town-breckenridge", [
+      [800, 510, "webp"],
+      [1200, 764, "avif"],
+    ]),
+    alt: "A home in Breckenridge, Colorado",
+  },
+  {
+    town: "Steamboat Springs",
+    note: "168 miles · 3 hr 20 min",
+    img: build("town-steamboat", [
+      [800, 600, "webp"],
+      [1200, 900, "avif"],
+    ]),
+    alt: "A home in Steamboat Springs, Colorado",
+  },
 ];
 
 export const TESTIMONIALS = [

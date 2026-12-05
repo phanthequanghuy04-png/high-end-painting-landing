@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Manifesto from "./components/Manifesto";
 import Proof from "./components/Proof";
 import Services from "./components/Services";
 import Process from "./components/Process";
@@ -13,9 +14,11 @@ import { initMotion } from "./lib/motion";
 
 /**
  * Alpine Coat — fictional premium painting company, Aspen CO.
- * One page, eight chapters: hero → numbers → services → process →
- * before/after → areas → voices → quote. Motion (GSAP + Lenis) is
- * lazy-loaded after mount and skipped entirely for reduced motion.
+ * Rebuild v2 (plan §5.3): ten sections in story order — hero (drag to
+ * paint) → manifesto (dark) → stats → services → process (dark) →
+ * before/after proof → eight towns → testimonials → quote + footer panel.
+ * Motion (GSAP + Lenis) is lazy-loaded after mount and skipped entirely
+ * for reduced motion.
  *
  * Note on useGSAP: the GSAP/Lenis research recommends @gsap/react, but
  * that package statically imports GSAP core, which would pull ~27 KB
@@ -25,8 +28,6 @@ import { initMotion } from "./lib/motion";
  * lenis.destroy) — see src/lib/motion.ts.
  */
 export default function App() {
-  const container = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     let cleanup: (() => void) | void;
     let alive = true;
@@ -40,16 +41,17 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={container} className="min-h-svh bg-paper text-ink">
+    <div className="min-h-svh bg-paper text-ink">
       <a
-        href="#services"
+        href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
+        <Manifesto />
         <Proof />
         <Services />
         <Process />
