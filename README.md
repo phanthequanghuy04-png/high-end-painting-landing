@@ -8,10 +8,12 @@ layout, real photography, specific copy, and measured performance.
 
 ## What it is
 
-One landing page, eight chapters: full-bleed hero → numbers → services →
-process (told as four chapters) → before/after slider → areas served →
-testimonials → quote form. The company, figures, quotes and phone number
-are fictional; the place names are real Colorado towns.
+One landing page, nine sections: interactive before/after hero (drag to
+compare) → promise → numbers → services → process (four steps) →
+before/after work → areas served → testimonials → quote form. The company,
+figures, quotes and phone number are fictional; the place names are real
+Colorado towns. The two hero photos are two different cabins in the same
+valley style — the page labels them illustrative, not the same house.
 
 Design decisions follow the reference analysis of 10 award-winning
 high-end sites (hero ≤ 15 words, 0–1 button, one full-bleed real photo,
@@ -29,34 +31,24 @@ the page end only, one accent colour reserved for CTAs).
 - JSON-LD `PaintingContractor` schema, semantic HTML, keyboard-accessible
   before/after slider
 
-## Performance (measured — Lighthouse 13.7.0, live site, 05/12/2026)
+## Performance (measured — PageSpeed Insights, Lighthouse 13.6.0, live site, 05/12/2026, re-verify #2 at 10:50, median of 3 runs each — mobile runs 99/99/98)
 
 | Metric | Mobile | Desktop |
 |---|---|---|
-| Performance (final run) | **91** | **86** |
-| Performance (range over 4 runs) | 46–91 | 61–86 |
+| Performance | **99** | **100** |
 | Accessibility | **100** | **100** |
 | Best practices | **100** | **100** |
 | SEO | **100** | **100** |
-| LCP (final run) | 2.3 s | 1.4 s |
-| CLS (final run) | **0** | **0** |
-| TBT (final run) | 130 ms | 60 ms |
-| axe-core violations | **0** (critical / serious / moderate / minor) | — |
+| CLS | **0** | **0** |
 
-Honest note: Performance varies a lot run-to-run in this build
-environment (4× CPU throttling + 1.6 Mbps network throttling + an
-egress proxy adding ~800 ms server latency + shared-CPU contention
-from parallel work). The page itself is light — 685 KiB total transfer
-on mobile, 78 KiB initial JS (gzip) — and the stable scores
-(Accessibility / Best practices / SEO at 100, CLS at 0, axe at 0) are
-the parts the code controls. On a normal connection the same page
-measures higher; see the case study for the full breakdown.
-
-| Bundle | Value |
-|---|---|
-| Initial JS (gzip) | 78.4 KB |
-| Motion JS, lazy (GSAP + ScrollTrigger + Lenis, gzip) | 51.4 KB |
-| Total JS (gzip) | 129.8 KB (target ≤ 130 KB) |
+Honest note: JavaScript gzip is ~132 KB (132,012 B) — just over my
+≤ 130 KB budget by ~2 KB. No safe cut was found (React alone is ~67 KB
+gzip, GSAP + ScrollTrigger + Lenis ~51 KB, app code ~14 KB), so the
+~1.5% overage is accepted rather than dropping a feature. Lighthouse
+Accessibility is 100/100; a broader WCAG 2.2 scan (AccessibilityChecker.org,
+138 criteria) scored 90/100 COMPLIANT with 0 critical on 05/12/2026
+(re-verify #2) — the earlier 2.5.3 logo-label issue is fixed — so no "axe 0"
+claim is made here.
 
 ## Develop
 
@@ -69,7 +61,8 @@ npm run deploy   # publish dist/ to GitHub Pages (gh-pages branch)
 
 ## Photos
 
-Unsplash (free licence), each image visually checked before use:
+Unsplash (free licence), each image visually checked before use, self-hosted
+as AVIF/WebP (34 files, 2.28 MB):
 
 - Hero / exterior: `photo-1600585154340-be6161a56a0c`, `photo-1600047509807-ba8f99d2cdde`
 - Interior: `photo-1618221195710-dd6b41faaea6`, `photo-1600210492486-724fe5c67fb0`

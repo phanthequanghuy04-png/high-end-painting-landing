@@ -14,9 +14,9 @@ import { initMotion } from "./lib/motion";
 
 /**
  * Alpine Coat — fictional premium painting company, Aspen CO.
- * Rebuild v2 (plan §5.3): ten sections in story order — hero (drag to
+ * Rebuild v2 (plan §5.3): nine sections in story order — hero (drag to
  * paint) → manifesto (dark) → stats → services → process (dark) →
- * before/after proof → eight towns → testimonials → quote + footer panel.
+ * before/after proof → eight towns → testimonials → quote form.
  * Motion (GSAP + Lenis) is lazy-loaded after mount and skipped entirely
  * for reduced motion.
  *
