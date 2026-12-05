@@ -218,22 +218,28 @@ export default function Hero() {
 
       </div>
 
-      {/* Before/After labels — section-level so they sit below the fixed header */}
-      <span className="absolute left-4 top-[88px] rounded-full bg-black/55 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
+      {/* Before/After labels — section-level so they sit below the fixed header.
+          pointer-events-none: a drag starting on a pill must reach the media. */}
+      <span className="pointer-events-none absolute left-4 top-[88px] rounded-full bg-black/55 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
         Before — weathered
       </span>
-      <span className="absolute right-4 top-[88px] rounded-full bg-black/55 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
+      <span className="pointer-events-none absolute right-4 top-[88px] rounded-full bg-black/55 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
         After — freshly stained
       </span>
 
-      {/* Copy band: solid translucent black, hard edge — no gradient */}
-      <div className="relative bg-black/55 backdrop-blur-sm">
+      {/* Copy band: solid translucent black, hard edge — no gradient.
+          pointer-events-none (round-2 fix): the band must never swallow the
+          drag — pointerdown anywhere on the hero has to reach the media
+          layer underneath, so a drag starting ON the headline still moves
+          the slider. Only genuinely interactive children opt back in
+          (buttons, links) via pointer-events-auto. */}
+      <div className="pointer-events-none relative bg-black/55 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 py-10 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-14">
           <div className="max-w-3xl">
             <p className="hero-fade text-[12px] font-semibold uppercase tracking-[0.12em] text-white/80">
               Aspen · Vail · Telluride — Painting mountain homes since 2014
             </p>
-            <h1 className="mt-4 font-display text-display font-medium leading-[0.95] tracking-[-0.02em] text-white">
+            <h1 className="mt-4 select-none font-display text-display font-medium leading-[0.95] tracking-[-0.02em] text-white">
               <KineticLine words={[{ t: "Paint" }, { t: "that" }]} />
               <KineticLine words={[{ t: "holds", accent: true }, { t: "up", accent: true }, { t: "at" }, { t: "8,000" }]} />
               <KineticLine words={[{ t: "feet." }]} />
@@ -244,7 +250,7 @@ export default function Hero() {
             <p className="hero-fade mt-3 text-[13px] leading-relaxed text-white/60">
               Illustrative before / after — two cabins in the same valley style, not the same house.
             </p>
-            <div className="hero-fade mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Compare before and after">
+            <div className="hero-fade pointer-events-auto mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Compare before and after">
               <button
                 type="button"
                 onClick={() => setPosBoth(0)}
@@ -281,7 +287,7 @@ export default function Hero() {
             <p className="mt-2 text-[13px] leading-relaxed text-muted">
               Demo — fictional availability. A real crew list would show the next open week here.
             </p>
-            <a href="#quote" className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-ink transition-colors hover:text-accent">
+            <a href="#quote" className="pointer-events-auto mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-ink transition-colors hover:text-accent">
               Hold a June slot <span aria-hidden="true">→</span>
             </a>
           </aside>
@@ -290,7 +296,7 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-5 sm:px-8 lg:px-16">
           <a
             href="#promise"
-            className="scroll-cue group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors hover:text-white"
+            className="scroll-cue pointer-events-auto group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors hover:text-white"
             aria-label="Scroll down to the promise"
           >
             Scroll
