@@ -56,6 +56,24 @@ body {
   outline-offset: 2px;
 }
 
+/* Slider handles: the global accent outline is invisible on the accent
+   handle itself (accent on accent — that is why the hero knob's focus
+   ring never showed). Both handles get a white outline + an accent
+   ring: a double ring that reads on photo, dark band and accent alike.
+   The §6 range input itself shows no outline; the knob beside it
+   carries the ring instead (post-verification fix). */
+.hero-knob:focus-visible,
+.ba-range:focus-visible ~ .ba-knob {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 7px var(--color-accent),
+    0 2px 12px rgb(0 0 0 / 0.35);
+}
+.ba-range:focus-visible {
+  outline: none;
+}
+
 /* Cut corner, 12px (plan §5.2): one diagonal cut, top-right.
    Cards and panels only — NOT buttons/links, so focus rings stay whole. */
 .cut-corner {

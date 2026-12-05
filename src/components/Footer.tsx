@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="cut-corner border border-accent/70 bg-[#1C1A16] p-8 sm:p-10 lg:p-12">
           <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
-              <p className="font-display text-3xl font-semibold tracking-tight text-white">Alpine Coat</p>
+              <h2 className="font-display text-3xl font-semibold tracking-tight text-white">Alpine Coat</h2>
               <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/65">
                 A fictional premium painting company, built as a portfolio demo.
                 Paint that holds up at 8,000 feet — two coats, five-year

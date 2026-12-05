@@ -7,16 +7,41 @@ anyway where known).
 
 Sizes are KiB (bytes ÷ 1024, 1 decimal). Budgets: hero AVIF ≤ 120 KB,
 all other files ≤ 80 KB — checked against the strict decimal limits too
-(hero ≤ 120,000 bytes, others ≤ 80,000 bytes). **All 32 files pass.**
+(hero ≤ 120,000 bytes, others ≤ 80,000 bytes). **All 32 original files
+pass.**
 
-Total: 32 files, 2,078 KiB (~2.03 MB) in `public/images/`.
+Total: 34 files, 2,330 KiB (~2.28 MB) in `public/images/`.
+
+## 2400w hero variants (post-verification fix, 2026-12-05)
+
+`hero-before-2400.avif` (129,853 B, AVIF CRF 45) and
+`hero-after-2400.avif` (128,596 B, AVIF CRF 40) — re-derived from the
+original Unsplash photos at 3000w (before: photo-1610486870542,
+straight resize; after: photo-1609349093648, same 3:2 crop as the 1800w
+file — x-offset 317 at 2400w, verified by PSNR peak at that offset).
+Both are 2400×1600, 3:2, same composition as the 1800w files
+(PSNR 34.6 dB before / 28.8 dB after vs the 1800w files at 900px;
+the residual gap is encode-chain noise, not geometry — and a 100%
+crop of the before file at CRF 40 vs CRF 45 is visually identical).
+
+Why: at full desktop width on a HiDPI screen (1920 CSS px × DPR 2)
+the hero needs ~3840 device px and the 1800w file visibly softens;
+the §6 Proof comparison has the same problem. The 2400w files fix
+that. They are **deliberately over the old ≤120 KB hero budget** —
+the budget exists to cap what a page download costs, and a 2400w
+file is only ever fetched on a wide HiDPI screen that needs it;
+DPR-1 browsers keep picking 1200/1800w. The §6 `sizes` attribute
+was also corrected to the real layout width (was `100vw`, now the
+container width) so very wide DPR-1 screens stop fetching the
+largest variant for a 1312px-wide slot — that was the Lighthouse
+"Improve image delivery" ~125 KiB flag.
 
 ## Usage map (for the build worker)
 
 | Files | Used in |
 |---|---|
-| `hero-before-{800,1200,1800}.avif` | Hero drag-reveal, BEFORE side |
-| `hero-after-{800,1200,1800}.avif` | Hero drag-reveal, AFTER side |
+| `hero-before-{800,1200,1800,2400}.avif` | Hero drag-reveal, BEFORE side |
+| `hero-after-{800,1200,1800,2400}.avif` | Hero drag-reveal, AFTER side |
 | `service-interior-{800,1200}.webp` | Services: Interior card — ALSO Process ch. 03 (Prime & paint) |
 | `service-exterior-{800,1200}.avif/.webp` | Services: Exterior card — ALSO Process ch. 04 (The 5-year check) |
 | `service-log-{800,1200}.avif` | Services: Log & Timber card |

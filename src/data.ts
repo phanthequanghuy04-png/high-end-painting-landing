@@ -54,16 +54,21 @@ function build(
   };
 }
 
-/** Hero pair: 3:2, AVIF only, 800/1200/1800w. */
+/** Hero pair: 3:2, AVIF only, 800/1200/1800/2400w. The 2400w variants
+    (added in the post-verification fix) are for wide HiDPI desktops —
+    at 1920 CSS px × DPR 2 the hero needs ~3840 device px and the 1800w
+    file visibly softens; browsers on DPR-1 screens never fetch them. */
 export const HERO_BEFORE = build("hero-before", [
   [800, 534, "avif"],
   [1200, 800, "avif"],
   [1800, 1200, "avif"],
+  [2400, 1600, "avif"],
 ]);
 export const HERO_AFTER = build("hero-after", [
   [800, 534, "avif"],
   [1200, 800, "avif"],
   [1800, 1200, "avif"],
+  [2400, 1600, "avif"],
 ]);
 
 export const PHONE_DISPLAY = "(970) 555-0148";

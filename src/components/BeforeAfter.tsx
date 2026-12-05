@@ -40,7 +40,7 @@ export default function BeforeAfter() {
           <ResponsiveImage
             set={HERO_AFTER}
             alt="Log cabin with warm, freshly stained timber in an alpine valley"
-            sizes="100vw"
+            sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1440px) calc(100vw - 128px), 1312px"
             className="aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
           />
           {/* Before (weathered) — clipped overlay */}
@@ -52,7 +52,7 @@ export default function BeforeAfter() {
             <ResponsiveImage
               set={HERO_BEFORE}
               alt=""
-              sizes="100vw"
+              sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1440px) calc(100vw - 128px), 1312px"
               className="aspect-[16/10] h-full w-full object-cover sm:aspect-[21/10]"
             />
           </div>
@@ -78,12 +78,12 @@ export default function BeforeAfter() {
             max={100}
             value={pos}
             onChange={(e) => setPos(Number(e.target.value))}
-            className="ba-range peer absolute inset-0 h-full w-full opacity-0"
+            className="ba-range absolute inset-0 h-full w-full opacity-0"
             aria-label="Before and after comparison slider"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-accent text-lg font-bold text-white shadow-lg peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent"
+            className="ba-knob pointer-events-none absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-accent text-lg font-bold text-white shadow-lg"
             style={{ left: `${pos}%` }}
           >
             ↔

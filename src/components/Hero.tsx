@@ -204,33 +204,17 @@ export default function Hero() {
         {/* Darken overlay: 0 → 0.35 as the hero shrinks into a card (Phase 3) */}
         <div aria-hidden="true" className="hero-darken pointer-events-none absolute inset-0 bg-black opacity-0" />
 
-        {/* Divider + roller handle */}
+        {/* Divider + roller handle. The divider stays inside the media
+            (it is pointer-events-none and belongs behind the copy band);
+            the KNOB is a direct child of the section, after the copy band,
+            so the headline layer can never cover it — the knob must be
+            draggable at every viewport height (post-verification fix). */}
         <div
           ref={dividerRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.5)]"
           style={{ left: `${pos}%` }}
         />
-        <div
-          ref={knobRef}
-          role="slider"
-          tabIndex={reduced ? -1 : 0}
-          aria-label="Before and after comparison"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(pos)}
-          aria-valuetext={`${Math.round(pos)} percent before, ${Math.round(100 - pos)} percent after`}
-          aria-disabled={reduced || undefined}
-          onPointerDown={(e) => {
-            e.stopPropagation();
-            startDrag(e);
-          }}
-          onKeyDown={onKnobKeyDown}
-          className="absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border-[3px] border-white bg-accent text-white shadow-lg"
-          style={{ left: `clamp(24px, ${pos}%, calc(100% - 24px))` }}
-        >
-          <span aria-hidden="true" className="text-lg font-bold leading-none">↔</span>
-        </div>
 
       </div>
 
@@ -291,9 +275,9 @@ export default function Hero() {
           {/* Next availability card (plan §2.8: the "Next Race" card) */}
           <aside className="hero-fade cut-corner w-full max-w-xs shrink-0 border border-hairline bg-paper p-5 text-ink lg:mb-1">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Next availability</p>
-            <p className="mt-2 font-display text-xl font-medium leading-snug">
+            <h2 className="mt-2 font-display text-xl font-medium leading-snug">
               Booking May–October · 3 June slots left
-            </p>
+            </h2>
             <p className="mt-2 text-[13px] leading-relaxed text-muted">
               Demo — fictional availability. A real crew list would show the next open week here.
             </p>
@@ -313,6 +297,30 @@ export default function Hero() {
             <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
           </a>
         </div>
+      </div>
+
+      {/* Roller handle — section-level, after the copy band, so it paints
+          above the headline layer and stays draggable at any height.
+          Same vertical centre as the media (its -5% inset is symmetric). */}
+      <div
+        ref={knobRef}
+        role="slider"
+        tabIndex={reduced ? -1 : 0}
+        aria-label="Before and after comparison"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(pos)}
+        aria-valuetext={`${Math.round(pos)} percent before, ${Math.round(100 - pos)} percent after`}
+        aria-disabled={reduced || undefined}
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          startDrag(e);
+        }}
+        onKeyDown={onKnobKeyDown}
+        className="hero-knob absolute top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border-[3px] border-white bg-accent text-white shadow-lg"
+        style={{ left: `clamp(24px, ${pos}%, calc(100% - 24px))` }}
+      >
+        <span aria-hidden="true" className="text-lg font-bold leading-none">↔</span>
       </div>
     </section>
   );

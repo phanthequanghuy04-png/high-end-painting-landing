@@ -55,7 +55,9 @@ export default function Header() {
     <>
       <header id="site-header" className="fixed inset-x-0 top-0 z-50 border-b border-hairline/70 bg-paper/90 backdrop-blur-md">
         <div className="header-inner mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-16">
-          <a href="#top" className="flex items-baseline gap-2" aria-label="Alpine Coat — back to top">
+          {/* Accessible name must contain the visible label (WCAG 2.5.3):
+              the wordmark reads "Alpine Coat" + "Aspen · Est. 2014". */}
+          <a href="#top" className="flex items-baseline gap-2" aria-label="Alpine Coat Aspen · Est. 2014 — back to top">
             <span className="font-display text-[26px] font-semibold leading-none tracking-tight text-ink">
               Alpine&nbsp;Coat
             </span>
